@@ -185,6 +185,18 @@ copyWechat.addEventListener('click', async () => {
 
 const projects = [
   {
+    name:'Rilo AI',
+    summary:'说句话安排会议，拍张票据记下花销。日后按日期或行程，就能找回当时的安排和原票。',
+    category:'个人工具 / 日程与记账',
+    page:'rilo/',
+    footnote:'语音记事 · 日程确认 · 票据归档',
+    images:[
+      {src:'rilo/assets/welcome-calendar.png',title:'查看日程',alt:'Rilo 日历中的晨会、产品评审与客户方案讨论',width:732,height:470},
+      {src:'rilo/assets/welcome-expenses.png',title:'查看花销',alt:'Rilo 账本按住宿、交通和餐饮汇总支出',width:602,height:426},
+      {src:'rilo/assets/welcome-trip.png',title:'找回原票',alt:'代驾费用详情中关联的出差行程和票据',width:604,height:430}
+    ]
+  },
+  {
     name:'商图AI',
     summary:'上传商品原图，填写卖点和生成要求，按目标平台与语言制作一套白底图、卖点图和场景图。',
     category:'电商工具 / AI 商品图',
@@ -269,14 +281,17 @@ function showProject(index, announce = true) {
   document.querySelector('#project-slide').setAttribute('aria-label', `第 ${projectIndex + 1} 个项目，共 ${projects.length} 个`);
   const repositoryLink = projectGallery.querySelector('#project-repository');
   const detailButton = projectGallery.querySelector('#project-dialog');
-  const hasRepository = Boolean(project.repository);
-  repositoryLink.hidden = !hasRepository;
-  repositoryLink.style.display = hasRepository ? '' : 'none';
-  detailButton.hidden = hasRepository;
-  detailButton.style.display = hasRepository ? 'none' : '';
-  if (hasRepository) {
-    repositoryLink.href = project.repository;
-    repositoryLink.setAttribute('aria-label', `查看 ${project.name} 的 GitHub 项目（新标签页）`);
+  const detailUrl = project.page || project.repository;
+  repositoryLink.hidden = !detailUrl;
+  repositoryLink.style.display = detailUrl ? '' : 'none';
+  detailButton.hidden = Boolean(detailUrl);
+  detailButton.style.display = detailUrl ? 'none' : '';
+  if (detailUrl) {
+    repositoryLink.href = detailUrl;
+    repositoryLink.target = project.page ? '_self' : '_blank';
+    repositoryLink.setAttribute('aria-label', project.page
+      ? `查看 ${project.name} 项目介绍`
+      : `查看 ${project.name} 的 GitHub 项目（新标签页）`);
   }
   detailButton.setAttribute('aria-label', `查看${project.name}详情`);
   if (announce && !motionPreference.matches) {
