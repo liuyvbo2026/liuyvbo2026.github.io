@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Rilo 帮你安排日程、记录费用。说话、打字或拍票据，确认后随时查看。">
+  <meta name="description" content="Rilo 按你的习惯找会议空档，拍下票据就能关联出差行程。想查日程和开销，直接问。">
   <title>Rilo AI · 日程和记账管家</title>
   <link rel="icon" href="assets/favicon-32.png">
-  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="welcome.css?v=mobile-2">
+  <link rel="stylesheet" href="screens.css?v=1">
 </head>
 <body>
   <header class="mast">
@@ -18,47 +19,76 @@
     <section class="hero" aria-labelledby="intro-title">
       <div class="hero-copy">
         <h1 id="intro-title">排日程，<br>记花销<span class="stop">。</span></h1>
-        <p>说话或打字都行。<br>你确认后，Rilo 就记进日历或账本。</p>
+        <p>说出安排，拍下票据。<br>想查哪天做了什么、花了多少，直接问。</p>
+        <nav class="jump" aria-label="查看功能">
+          <a href="#schedule">安排日程 <span aria-hidden="true">↓</span></a>
+          <a href="#spending">记录花销 <span aria-hidden="true">↓</span></a>
+        </nav>
       </div>
       <img class="hero-art" src="assets/welcome-notebook-3d.webp" alt="" fetchpriority="high" width="1448" height="1086">
     </section>
-    <div class="features">
-      <section class="feature calendar" aria-labelledby="calendar-title">
-        <h2 id="calendar-title">找个时间开会。</h2>
-        <p>Rilo 按你的习惯找空档。打开日历，就能看下一场安排。</p>
-        <div class="print calendar-print">
-          <figure><img src="assets/welcome-calendar.png" alt="日历中的项目晨会已经结束，产品评审正在进行，下一场是客户方案讨论。" width="732" height="470" loading="lazy"></figure>
+    <section class="chapter" id="schedule" aria-labelledby="schedule-title">
+      <div class="chapter-inner">
+        <h2 id="schedule-title"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/><path d="m9 15 2 2 4-4"/></svg>安排日程</h2>
+        <div class="features">
+          <article class="feature">
+            <h3>说句话，安排会议</h3>
+            <p>按住说话或打字，告诉 Rilo 会议时间和主题。核对一下，点「确认」就能加入日历。</p>
+            <a class="rilo-screen" href="assets/mobile-chat.png" data-screen="说句话，安排会议" aria-label="放大查看对话界面"><img src="assets/mobile-chat.png" width="780" height="1688" alt="在对话里约明天下午三点开一小时产品评审会，日程卡等待确认" loading="lazy"></a>
+          </article>
+          <article class="feature">
+            <h3>看下一场安排</h3>
+            <p>打开日历，已结束的安排会变淡，正在进行的有绿点。点开日程就能改时间、换地点。</p>
+            <a class="rilo-screen" href="assets/mobile-calendar.png" data-screen="看下一场安排" aria-label="放大查看日历界面"><img src="assets/mobile-calendar.png" width="780" height="1688" alt="日历按天列出安排，上午的事项已结束，下午两点的设计方案讨论正在进行" loading="lazy"></a>
+          </article>
+          <article class="feature">
+            <h3>时间撞了，换个时段</h3>
+            <p>三点已经有评审会？Rilo 会列出会前和会后的空档，你来选，也可以另定时间。</p>
+            <a class="rilo-screen" href="assets/mobile-conflict.png" data-screen="时间撞了，换个时段" aria-label="放大查看空档界面"><img src="assets/mobile-conflict.png" width="780" height="1688" alt="三点已有评审会，Rilo 给出两段可选时间，已选中会后的半小时" loading="lazy"></a>
+          </article>
+          <article class="feature">
+            <h3>记住你的开会习惯</h3>
+            <p>说“我习惯下午开会”，Rilo 就会优先找下午的空档。在「我的」里可以修改或删除长期记忆。</p>
+            <a class="rilo-screen" href="assets/mobile-memory.png" data-screen="记住你的开会习惯" aria-label="放大查看偏好界面"><img src="assets/mobile-memory.png" width="780" height="1688" alt="长期记忆中列出下午开会等五条可修改的偏好" loading="lazy"></a>
+          </article>
         </div>
-      </section>
-      <section class="feature expenses" aria-labelledby="expenses-title">
-        <h2 id="expenses-title">看钱花在哪儿。</h2>
-        <p>说出金额，或拍张票据。月底看花销，也能查哪笔还没报销。</p>
-        <div class="print expense-print">
-          <figure><img src="assets/welcome-expenses.png" alt="费用月览按住宿、交通和餐饮列出金额，四笔支出共 528 元。" width="602" height="426" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="chapter" id="spending" aria-labelledby="spending-title">
+      <div class="chapter-inner">
+        <h2 id="spending-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 8V4H6a3 3 0 0 0 0 6h15v10H6a3 3 0 0 1-3-3V7"/><path d="M21 13h-4a2 2 0 1 0 0 4h4"/></svg>记录花销</h2>
+        <div class="features">
+          <article class="feature">
+            <h3>拍张小票，记一笔</h3>
+            <p>拍下小票，Rilo 读出金额和日期，你确认后再入账。没有小票，直接说金额也行。</p>
+            <a class="rilo-screen" href="assets/mobile-receipt.png" data-screen="拍张小票，记一笔" aria-label="放大查看拍票界面"><img src="assets/mobile-receipt.png" width="780" height="1688" alt="上传打车凭证后，Rilo 提取了 68 元车费并列出日期、分类和行程，等待确认" loading="lazy"></a>
+          </article>
+          <article class="feature">
+            <h3>把车费记到行程里</h3>
+            <p>说“记到上次上海出差”，就能把车费和行程放在一起。报销时，点开这笔费用就能找到原票。</p>
+            <a class="rilo-screen" href="assets/mobile-trip.png" data-screen="把车费记到行程里" aria-label="放大查看行程界面"><img src="assets/mobile-trip.png" width="780" height="1688" alt="68 元打车费的详情页里有上海出差、待报销标记和原始凭证" loading="lazy"></a>
+          </article>
+          <article class="feature">
+            <h3>按月看钱花在哪</h3>
+            <p>打开月览，按分类看支出。点“交通”查每笔车费，还能单独看哪些费用待报销。</p>
+            <a class="rilo-screen" href="assets/mobile-expenses.png" data-screen="按月看钱花在哪" aria-label="放大查看费用界面"><img src="assets/mobile-expenses.png" width="780" height="1688" alt="费用月览显示本月八笔共 744 元，按住宿、交通、餐饮和采购分类" loading="lazy"></a>
+          </article>
+          <article class="feature">
+            <h3>忘了日期，直接问</h3>
+            <p>“上次去上海是哪天？花了多少？”直接问 Rilo，就能查到日期、总额和明细。</p>
+            <a class="rilo-screen" href="assets/mobile-history.png" data-screen="忘了日期，直接问" aria-label="放大查看查询界面"><img src="assets/mobile-history.png" width="780" height="1688" alt="在同一段对话里查到上海出差的日期、五笔支出合计 664 元和其中的打车费" loading="lazy"></a>
+          </article>
         </div>
-      </section>
-      <section class="feature calendar" aria-labelledby="leave-title">
-        <h2 id="leave-title">请假前，腾出一天。</h2>
-        <p>先核对当天要取消的日程，确认后，Rilo 会把这天记为请假。</p>
-        <div class="print calendar-print">
-          <figure><img src="assets/welcome-leave.png" alt="请假确认卡列出两项操作：取消客户回访，新增全天请假。" width="796" height="494" loading="lazy"></figure>
-        </div>
-      </section>
-      <section class="feature expenses" aria-labelledby="trip-title">
-        <h2 id="trip-title">出差后，归好发票。</h2>
-        <p>拍下发票，选好对应的行程。查账时，行程和原票都能找到。</p>
-        <div class="print expense-print">
-          <figure><img src="assets/welcome-trip.png" alt="代驾费用详情中显示关联的上海出差行程和费用凭证。" width="604" height="430" loading="lazy"></figure>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
   <footer>
     <div>
       <p>随心记，随时查。</p>
-      <small>Rilo 目前在本地运行。</small>
+      <small>Rilo 目前在本地运行。手机界面使用示例数据。</small>
     </div>
     <a class="back-link" href="/#works">返回作品集 <span aria-hidden="true">↩</span></a>
   </footer>
+  <script src="screens.js?v=1"></script>
 </body>
 </html>

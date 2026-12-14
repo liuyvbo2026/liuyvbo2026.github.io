@@ -1,0 +1,110 @@
+/* The image is the whole app viewport. The frame sits outside it. */
+a.rilo-screen {
+  display: block;
+  box-sizing: border-box;
+  position: relative;
+  cursor: zoom-in;
+  padding: 4px;
+  background: #202220;
+  border-radius: 11% / 5.2%;
+  box-shadow: inset 0 0 0 1px #383a37, inset 0 0 0 2px #60625f,
+    0 3px 4px rgb(0 0 0 / .08), 0 18px 32px -13px var(--phone-shadow, rgb(28 34 24 / .28));
+}
+a.rilo-screen:focus-visible { outline: 3px solid #78a62b; outline-offset: 5px; }
+a.rilo-screen img, .phone-shots .project-shot a.rilo-screen img {
+  display: block;
+  background: #fff;
+  border: 0;
+  border-radius: 10% / 4.65%;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  a.rilo-screen { transition: transform 220ms cubic-bezier(.2,.7,.25,1); }
+  a.rilo-screen:hover { transform: translateY(-4px); }
+}
+
+/* Only the Rilo slide uses portrait screens. */
+.project-media.phone-shots {
+  gap: clamp(18px, 3vw, 40px);
+  max-width: 800px;
+  margin-inline: auto;
+}
+.phone-shots .project-shot { text-align: center; }
+.phone-shots .rilo-screen { width: min(100%,clamp(184px,24svh,246px)); margin-inline: auto; }
+#works .phone-shots .project-shot figcaption { margin-top: 18px; }
+.phone-picker { display: none; }
+@media (max-width:600px) {
+  .phone-shots .rilo-screen { width: min(100%,280px); }
+  .phone-shots:has(+ .phone-picker) .project-shot:not(.is-current),
+  .phone-shots:has(+ .phone-picker) figcaption { display: none; }
+  .phone-shots + .phone-picker {
+    display: flex;
+    margin: 20px auto 0;
+    width: min(100%,300px);
+    border-radius: 14px;
+    background: rgb(128 128 128 / .12);
+    padding: 3px;
+  }
+  .phone-picker button { flex: 1; text-align: center; min-height: 42px; border-radius: 11px; font-size: 14px; }
+  .phone-picker button[aria-pressed="true"] { background: var(--tone-paper); box-shadow: var(--shadow-control); font-weight: 600; }
+}
+html:has(#rilo-viewer[open]) { overflow: hidden; }
+dialog#rilo-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#rilo-viewer[open] { display: grid; align-content: center; justify-items: center; gap: 10px; }
+#rilo-viewer::backdrop { background: rgb(10 12 10 / .87); backdrop-filter: blur(10px); }
+#rilo-viewer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: calc(100vh - 86px);
+  max-height: min(1020px, calc(100dvh - 86px - env(safe-area-inset-bottom)));
+  object-fit: contain;
+  cursor: zoom-out;
+  border-radius: 16px;
+}
+#rilo-viewer .screen-tools {
+  display: flex;
+  align-items: center;
+  width: min(96vw,440px);
+  gap: 4px;
+  color: #fff;
+  font: 500 14px/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+#rilo-viewer .screen-title { flex: 1; text-align: center; }
+#rilo-viewer button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: rgb(255 255 255 / .12);
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+#rilo-viewer button:hover { background: rgb(255 255 255 / .24); }
+#rilo-viewer button:focus-visible { outline: 2px solid #c3f746; outline-offset: 1px; }
+#rilo-viewer button svg { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; width: 21px; }

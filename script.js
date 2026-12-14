@@ -186,15 +186,12 @@ copyWechat.addEventListener('click', async () => {
 const projects = [
   {
     name:'Rilo AI',
-    summary:'说句话安排会议，拍张票据记下花销。日后按日期或行程，就能找回当时的安排和原票。',
+    summary:document.querySelector('#project-summary').textContent,
     category:'个人工具 / 日程与记账',
     page:'rilo/',
-    footnote:'语音记事 · 日程确认 · 票据归档',
-    images:[
-      {src:'rilo/assets/welcome-calendar.png',title:'查看日程',alt:'Rilo 日历中的晨会、产品评审与客户方案讨论',width:732,height:470},
-      {src:'rilo/assets/welcome-expenses.png',title:'查看花销',alt:'Rilo 账本按住宿、交通和餐饮汇总支出',width:602,height:426},
-      {src:'rilo/assets/welcome-trip.png',title:'找回原票',alt:'代驾费用详情中关联的出差行程和票据',width:604,height:430}
-    ]
+    footnote:document.querySelector('.project-bottom > p').textContent,
+    // Keep the initial, no-script gallery as the source when returning to Rilo.
+    phoneShots:Array.from(document.querySelectorAll('.phone-shots .project-shot'))
   },
   {
     name:'商图AI',
@@ -243,9 +240,15 @@ const projectMedia = projectGallery.querySelector('.project-media');
 function renderProjectImages() {
   const project = projects[projectIndex];
   const images = project.images || [{src:project.cover,alt:project.coverAlt || `${project.name}的示例界面`,width:900,height:414}];
-  projectMedia.classList.toggle('project-shots',Boolean(project.images));
-  document.querySelector('#project-slide').classList.toggle('compact-project',Boolean(project.images));
+  const hasShots = Boolean(project.images || project.phoneShots);
+  projectMedia.classList.toggle('project-shots',hasShots);
+  projectMedia.classList.toggle('phone-shots',Boolean(project.phoneShots));
+  document.querySelector('#project-slide').classList.toggle('compact-project',hasShots);
   projectMedia.setAttribute('aria-label',`${project.name}界面展示`);
+  if (project.phoneShots) {
+    projectMedia.replaceChildren(...project.phoneShots);
+    return;
+  }
   projectMedia.replaceChildren(...images.map((image,i) => {
     const figure = document.createElement('figure');
     figure.className = project.images ? 'project-shot' : 'project-visual';
